@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>LocalFix - Find Trusted Local Services</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo" onclick="showPage('home')">
+                <div class="logo-icon">L</div>
+                <div class="logo-text">Local<span>Fix</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" class="nav-link">Home</a></li>
+                <li><a onclick="showPage('services')" class="nav-link">Services</a></li>
+                <li><a onclick="showPage('list-business')" class="nav-link">List Your Business</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-badge">🏘️ Your neighborhood, your people</div>
+            <h1>Find trusted local <span class="highlight">services</span><br>near you</h1>
+            <p>Connect instantly with verified plumbers, electricians, tutors, and more. No accounts needed – just the help you're looking for.</p>
+
+            <div class="search-box">
+                <div class="search-field">
+                    <span>🔍</span>
+                    <select id="serviceSelect">
+                        <option>Select a service</option>
+                        <option>Plumbers</option>
+                        <option>Electricians</option>
+                        <option>Tutors</option>
+                    </select>
+                </div>
+                <div class="search-field">
+                    <span>📍</span>
+                    <select id="areaSelect">
+                        <option>Select area</option>
+                        <option>Westlands</option>
+                        <option>South B</option>
+                    </select>
+                </div>
+                <button class="search-btn" onclick="searchServices()">🔍 Search</button>
+            </div>
+
+            <div class="features">
+                <div class="feature">🛡️ Verified Providers</div>
+                <div class="feature">⚡ Instant Contact</div>
+                <div class="feature">👍 Trusted Reviews</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Popular Services</h2>
+                    <p class="section-subtitle">Browse by category to find the help you need</p>
+                </div>
+                <a class="view-all" onclick="showPage('services')">View all →</a>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" onclick="showServiceProviders('Plumbers')">
+                    <div class="service-icon">🔧</div>
+                    <div class="service-header">
+                        <h3>Plumbers</h3>
+                        <span class="provider-count">24 providers</span>
+                    </div>
+                    <p>Fix leaks, install pipes, and handle all plumbing needs</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Electricians')">
+                    <div class="service-icon">⚡</div>
+                    <div class="service-header">
+                        <h3>Electricians</h3>
+                        <span class="provider-count">18 providers</span>
+                    </div>
+                    <p>Wiring, installations, and electrical repairs</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Tutors')">
+                    <div class="service-icon">📚</div>
+                    <div class="service-header">
+                        <h3>Tutors</h3>
+                        <span class="provider-count">42 providers</span>
+                    </div>
+                    <p>Academic help for all subjects and levels</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Phone Repair')">
+                    <div class="service-icon">📱</div>
+                    <div class="service-header">
+                        <h3>Phone Repair</h3>
+                        <span class="provider-count">15 providers</span>
+                    </div>
+                    <p>Screen fixes, battery replacement, and more</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Car Wash')">
+                    <div class="service-icon">🚗</div>
+                    <div class="service-header">
+                        <h3>Car Wash</h3>
+                        <span class="provider-count">12 providers</span>
+                    </div>
+                    <p>Professional cleaning for your vehicle</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Cleaning Services')">
+                    <div class="service-icon">🧹</div>
+                    <div class="service-header">
+                        <h3>Cleaning Services</h3>
+                        <span class="provider-count">31 providers</span>
+                    </div>
+                    <p>Home and office cleaning professionals</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2>Top-Rated Providers</h2>
+                    <p class="section-subtitle">Meet some of our most trusted service professionals</p>
+                </div>
+            </div>
+
+            <div class="top-rated-grid">
+                <div class="top-rated-card">
+                    <div class="top-rated-avatar">👨‍💼</div>
+                    <h3>James Mwangi</h3>
+                    <p class="top-rated-service">Plumbers</p>
+                    <p class="top-rated-rating">⭐ 4.9 (127 reviews)</p>
+                </div>
+
+                <div class="top-rated-card">
+                    <div class="top-rated-avatar">👩‍💼</div>
+                    <h3>Sarah Wanjiku</h3>
+                    <p class="top-rated-service">Electricians</p>
+                    <p class="top-rated-rating">⭐ 4.8 (98 reviews)</p>
+                </div>
+
+                <div class="top-rated-card">
+                    <div class="top-rated-avatar">👨‍🏫</div>
+                    <h3>David Ochieng</h3>
+                    <p class="top-rated-service">Tutors</p>
+                    <p class="top-rated-rating">⭐ 5.0 (156 reviews)</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <h2>Are you a service provider?</h2>
+            <p>Join LocalFix and connect with customers in your area. It's free to list your business and start getting inquiries.</p>
+            <button class="cta-btn" onclick="showPage('list-business')">List Your Business Free →</button>
+        </div>
+    </div>
+
+    <div id="services" class="page">
+        <section class="section">
+            <h2>Popular Services</h2>
+            <p class="section-subtitle">Browse by category to find the help you need</p>
+
+            <div class="services-grid" style="margin-top: 2rem;">
+                <div class="service-card" onclick="showServiceProviders('Plumbers')">
+                    <div class="service-icon">🔧</div>
+                    <div class="service-header">
+                        <h3>Plumbers</h3>
+                        <span class="provider-count">24 providers</span>
+                    </div>
+                    <p>Fix leaks, install pipes, and handle all plumbing needs</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Electricians')">
+                    <div class="service-icon">⚡</div>
+                    <div class="service-header">
+                        <h3>Electricians</h3>
+                        <span class="provider-count">18 providers</span>
+                    </div>
+                    <p>Wiring, installations, and electrical repairs</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Tutors')">
+                    <div class="service-icon">📚</div>
+                    <div class="service-header">
+                        <h3>Tutors</h3>
+                        <span class="provider-count">42 providers</span>
+                    </div>
+                    <p>Academic help for all subjects and levels</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Phone Repair')">
+                    <div class="service-icon">📱</div>
+                    <div class="service-header">
+                        <h3>Phone Repair</h3>
+                        <span class="provider-count">15 providers</span>
+                    </div>
+                    <p>Screen fixes, battery replacement, and more</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Car Wash')">
+                    <div class="service-icon">🚗</div>
+                    <div class="service-header">
+                        <h3>Car Wash</h3>
+                        <span class="provider-count">12 providers</span>
+                    </div>
+                    <p>Professional cleaning for your vehicle</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+
+                <div class="service-card" onclick="showServiceProviders('Cleaning Services')">
+                    <div class="service-icon">🧹</div>
+                    <div class="service-header">
+                        <h3>Cleaning Services</h3>
+                        <span class="provider-count">31 providers</span>
+                    </div>
+                    <p>Home and office cleaning professionals</p>
+                    <a class="find-providers">Find providers →</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="providers" class="page">
+        <section class="section">
+            <h2>🔧 Plumbers</h2>
+            <p class="section-subtitle">2 providers found</p>
+
+            <div class="filter-bar">
+                <span>Quick filters:</span>
+                <span class="filter-tag active">🔧 Plumbers</span>
+                <span class="filter-tag">⚡ Electricians</span>
+                <span class="filter-tag">📚 Tutors</span>
+                <span class="filter-tag">✓ Verified Only</span>
+            </div>
+
+            <div class="providers-list">
+                <div class="provider-card">
+                    <div class="provider-info">
+                        <div class="provider-avatar">👨‍💼</div>
+                        <div class="provider-details">
+                            <h3>James Mwangi <span class="verified-badge">✓</span></h3>
+                            <div class="provider-meta">
+                                <span>📍 Westlands, Nairobi</span>
+                                <span>⏱️ 15y exp</span>
+                            </div>
+                            <div class="rating">⭐⭐⭐⭐⭐ 4.9 (127)</div>
+                            <span class="service-tag">Plumbers</span>
+                        </div>
+                    </div>
+                    <button class="whatsapp-btn">💬 WhatsApp</button>
+                </div>
+
+                <div class="provider-card">
+                    <div class="provider-info">
+                        <div class="provider-avatar">👨‍🔧</div>
+                        <div class="provider-details">
+                            <h3>John Kibet</h3>
+                            <div class="provider-meta">
+                                <span>📍 South B, Nairobi</span>
+                                <span>⏱️ 7y exp</span>
+                            </div>
+                            <div class="rating">⭐⭐⭐⭐ 4.5 (64)</div>
+                            <span class="service-tag">Plumbers</span>
+                        </div>
+                    </div>
+                    <button class="whatsapp-btn">💬 WhatsApp</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="list-business" class="page">
+        <section class="section">
+            <h2 style="text-align: center;">List Your Business</h2>
+            <p class="section-subtitle" style="text-align: center;">Join LocalFix and connect with customers in your area. It's free to get started!</p>
+
+            <div class="form-container" style="margin-top: 2rem;">
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label>WhatsApp Number <span class="required">*</span></label>
+                    <input type="tel" placeholder="+254 7XX XXX XXX">
+                    <p class="form-hint">Include country code. This is how customers will contact you.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Category <span class="required">*</span></label>
+                    <select>
+                        <option>Select your service</option>
+                        <option>Plumbers</option>
+                        <option>Electricians</option>
+                        <option>Tutors</option>
+                        <option>Phone Repair</option>
+                        <option>Car Wash</option>
+                        <option>Cleaning Services</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Service Area <span class="required">*</span></label>
+                    <select>
+                        <option>Select your area</option>
+                        <option>Westlands</option>
+                        <option>South B</option>
+                        <option>Kilimani</option>
+                        <option>Karen</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Years of Experience</label>
+                    <input type="number" placeholder="e.g., 5">
+                </div>
+
+                <div class="form-group">
+                    <label>About Your Services</label>
+                    <textarea placeholder="Tell potential customers about your services, skills, and what makes you stand out..."></textarea>
+                    <p class="form-hint">This will be shown on your profile. Max 500 characters.</p>
+                </div>
+
+                <button class="submit-btn">Submit Application</button>
+                
+                <p class="form-footer">By submitting, you agree to our terms of service and privacy policy. Your information will be reviewed before being listed.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo" style="color: white; margin-bottom: 1rem;">
+                    <div class="logo-icon">L</div>
+                    <div class="logo-text">Local<span>Fix</span></div>
+                </div>
+                <p style="color: #bbb; line-height: 1.6;">Connecting you with trusted local service providers. No accounts, no nonsense – just the help you need.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a onclick="showPage('services')">Browse Services</a></li>
+                    <li><a onclick="showPage('list-business')">List Your Business</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Popular Services</h3>
+                <ul class="footer-links">
+                    <li><a onclick="showServiceProviders('Plumbers')">Plumbers</a></li>
+                    <li><a onclick="showServiceProviders('Electricians')">Electricians</a></li>
+                    <li><a onclick="showServiceProviders('Cleaning Services')">Cleaning</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 LocalFix. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
